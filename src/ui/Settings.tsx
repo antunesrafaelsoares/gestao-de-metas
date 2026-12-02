@@ -63,8 +63,8 @@ function ShortcutToken() {
 
   const active = tokens.filter((t) => !t.revoked_at)
   return (
-    <Section title="Apple Watch (Atalhos)">
-      <p className="muted small">Último treino recebido do Watch: {last ? when(last) : 'nenhum ainda'}</p>
+    <Section title="Apple Saúde (Atalhos)">
+      <p className="muted small">Último treino recebido do Saúde: {last ? when(last) : 'nenhum ainda'}</p>
       <p className="muted small">
         Endereço para o atalho:
         <br />

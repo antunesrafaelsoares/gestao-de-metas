@@ -1,6 +1,7 @@
-# Atalho do iPhone: enviar treinos do Apple Watch
+# Atalho do iPhone: enviar treinos do Apple Saúde
 
 O atalho lê os treinos de hoje no app Saúde e envia cada um para o app de metas.
+Ele roda no iPhone e lê o mesmo banco do app Fitness: treinos do Watch, do próprio iPhone ou de apps como Strava.
 Reenviar o mesmo treino não duplica nada: o servidor reconhece o treino pelo início + tipo.
 
 > Os nomes das ações abaixo estão em português, com o nome em inglês entre parênteses.
@@ -8,7 +9,7 @@ Reenviar o mesmo treino não duplica nada: o servidor reconhece o treino pelo in
 
 ## 1. Gere o token
 
-No app de metas: **Ajustes → Apple Watch (Atalhos) → Gerar novo token → Copiar token**.
+No app de metas: **Ajustes → Apple Saúde (Atalhos) → Gerar novo token → Copiar token**.
 O token aparece uma única vez. Na mesma tela está o **endereço** do atalho:
 
 ```
@@ -38,7 +39,7 @@ No app **Atalhos**, toque em **+** e adicione as ações nesta ordem:
 
 Teste: rode o atalho manualmente num dia em que você treinou. A resposta deve ser algo como
 `{"inserted":1,"skipped":0,"invalid":0}`. Rodando de novo, vem `"inserted":0,"skipped":1`.
-No app, **Ajustes** passa a mostrar "Último treino recebido do Watch".
+No app, **Ajustes** passa a mostrar "Último treino recebido do Saúde".
 
 ## 3. Crie as duas automações
 

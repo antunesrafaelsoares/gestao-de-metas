@@ -87,7 +87,7 @@ function WorkoutCard({ open }: { open: (k: HabitKind) => void }) {
           const valid = isValidWorkout(entry, ctx.settings.minWorkoutMinutes)
           return (
             <li key={e.id} className={valid ? '' : 'faded'}>
-              {e.source === 'watch' ? '⌚' : '✍️'} {workoutType(entry)}
+              {e.source === 'watch' ? '❤️' : '✍️'} {workoutType(entry)}
               {e.meta?.duration_min ? ` · ${Math.round(e.meta.duration_min)} min` : ''}
               {!valid && ' · curto demais'}
               {e.pending && ' · aguardando envio'}

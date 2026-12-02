@@ -121,7 +121,7 @@ function DayEditor({ kind, day }: { kind: HabitKind; day: ISODate }) {
             return (
               <li key={e.id} className="row">
                 <span className={isValidWorkout(entry, ctx.settings.minWorkoutMinutes) ? '' : 'faded'}>
-                  {e.source === 'watch' ? '⌚' : e.source === 'import' ? '📦' : '✍️'} {workoutType(entry)}
+                  {e.source === 'watch' ? '❤️' : e.source === 'import' ? '📦' : '✍️'} {workoutType(entry)}
                   {e.meta?.duration_min ? ` · ${Math.round(e.meta.duration_min)} min` : ''}
                 </span>
                 {!e.pending && (
@@ -214,7 +214,7 @@ function GoalSettings({ kind, year }: { kind: HabitKind; year: number }) {
         </label>
         {kind !== 'reading' && (
           <label className="field">
-            <span>{kind === 'workout' ? 'Duração mínima de treino do Watch (min)' : 'Meta diária de água (ml)'}</span>
+            <span>{kind === 'workout' ? 'Duração mínima de treino vindo do Saúde (min)' : 'Meta diária de água (ml)'}</span>
             <input inputMode="numeric" value={cfg} onChange={(e) => setCfg(e.target.value.replace(/\D/g, ''))} />
           </label>
         )}
