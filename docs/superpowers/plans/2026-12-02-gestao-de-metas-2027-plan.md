@@ -9,7 +9,7 @@ Cada fase termina com algo verificável e um commit. Regras de negócio são esc
 1. Criar repositório privado `gestao-de-metas` no GitHub e conectar o remoto local.
 2. Criar projeto Supabase (região São Paulo, `sa-east-1`). Anotar URL do projeto e chave `anon` (pública). A chave `service_role` **não** entra no repositório.
 3. Em Supabase Auth: habilitar e-mail com OTP; ajustar o template do e-mail para exibir `{{ .Token }}`; desabilitar novos cadastros após criar a conta do usuário.
-4. Instalar Supabase CLI localmente (`npx supabase`) e vincular ao projeto (`supabase link`).
+4. Supabase CLI como devDependency. CLI 3.x: comandos remotos exigem `--remote=fvqufeznvigdwphvblys` (o padrão é banco local).
 
 **Verificação:** `git remote -v` aponta para o GitHub; `supabase projects list` mostra o projeto.
 
@@ -38,7 +38,7 @@ Cada fase termina com algo verificável e um commit. Regras de negócio são esc
 1. Migration com as tabelas do spec §3, índices, unicidade (`user_id`, `external_id`) e (`habit_id`, `year`) em `goals`.
 2. RLS em todas as tabelas: `user_id = auth.uid()` para select/insert/update/delete. `ingest_tokens` sem acesso de update ao `token_hash` pelo cliente.
 3. Função SQL `bootstrap_user()` que cria os 3 hábitos e as metas de 2027 com padrões (treino: anual a definir no primeiro acesso; água 2500 ml e 5/7; leitura 50 págs/semana).
-4. `supabase db push`.
+4. `npx supabase db push --remote=fvqufeznvigdwphvblys` (usuário digita a senha do banco).
 
 **Verificação:** consulta com outro usuário de teste não enxerga dados do primeiro.
 
