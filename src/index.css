@@ -1,0 +1,63 @@
+/* Tokens visuais herdados do artefato "Meus hábitos" */
+:root {
+  --bg: #e8edf3;
+  --surface: #f7f9fc;
+  --ink: #12203a;
+  --muted: #5b6b85;
+  --line: #cbd5e3;
+  --empty: #d5dde9;
+  --onaccent: #fff;
+  --train: #2448f0;
+  --water: #0e9aa7;
+  --read: #b4540a;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626;
+    --surface: #16213a;
+    --ink: #e8eef8;
+    --muted: #93a3bf;
+    --line: #26344f;
+    --empty: #1e2b45;
+    --onaccent: #0e1626;
+    --train: #6c8bff;
+    --water: #37c6d3;
+    --read: #f59e4b;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.45 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  margin: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+}
