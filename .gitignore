@@ -26,3 +26,5 @@ dist-ssr
 # Anotações locais (podem conter senhas)
 *.txt
 .env
+.superpowers/
+supabase/.temp/
