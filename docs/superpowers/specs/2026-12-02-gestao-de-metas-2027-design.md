@@ -32,7 +32,7 @@ Fora de escopo nesta versão: novos hábitos além de Treino, Água e Leitura (m
 
 1. **App (PWA)** — React + TypeScript + Vite, com manifest e service worker para instalação na tela inicial do iPhone. Visual derivado do artefato atual (Bricolage Grotesque + DM Sans, azul treino / turquesa água / laranja leitura, tema claro e escuro).
 2. **Banco (Supabase Postgres)** — todas as tabelas com Row Level Security: cada linha tem `user_id` e só o dono lê/escreve.
-3. **Autenticação** — Supabase Auth com **código OTP de 6 dígitos por e-mail** (não link mágico, que no iOS abre no Safari e não na PWA). Sessão persistida.
+3. **Autenticação** — Supabase Auth com **e-mail e senha**, confirmação de e-mail desligada e cadastros desativados após criar a conta do usuário. (Código OTP por e-mail exigiria SMTP próprio para editar o template; link mágico no iOS abre no Safari e não na PWA.) Sessão persistida.
 4. **Edge Function `ingest-workouts`** — recebe `POST` com header `Authorization: Bearer <token pessoal>` e um array de treinos. Calcula o hash do token, encontra o `user_id` em `ingest_tokens`, e insere em `entries` com `ON CONFLICT (user_id, external_id) DO NOTHING`. Responde `{ inserted, skipped }`.
 5. **Atalho do iPhone** — passo a passo documentado (não versionado como código). Busca no Saúde os treinos do dia (tipo, início, duração, kcal) e envia para a função. Disparado por duas automações: "Treino do Apple Watch termina" e diária às 23h.
 6. **Importação de 2026** — tela em Ajustes que lê o JSON de backup do artefato (`habitos-backup-*.json`) e grava o histórico.
@@ -141,7 +141,7 @@ Entrada: JSON do artefato (`{ days, water, pages, book, books, goal, waterGoal, 
 - **Unitários (Vitest) no módulo de regras:** metas derivadas, ciclos (semana cruzando meses e anos), sequências (semana em andamento, quebra, recorde), treino duplo (tipos iguais vs. diferentes, < 10 min, importados), XP, cada conquista.
 - **Edge Function:** token inválido, token revogado, payload inválido, duplicados.
 - **Importação:** fixture com o formato do backup de 2026.
-- **Manual no iPhone:** instalar PWA, login por código, atalho real após um treino, offline → online.
+- **Manual no iPhone:** instalar PWA, login por e-mail e senha, atalho real após um treino, offline → online.
 
 ## 10. Configuração necessária (usuário)
 

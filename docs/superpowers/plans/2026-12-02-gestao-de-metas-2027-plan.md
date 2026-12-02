@@ -8,7 +8,7 @@ Cada fase termina com algo verificável e um commit. Regras de negócio são esc
 
 1. Criar repositório privado `gestao-de-metas` no GitHub e conectar o remoto local.
 2. Criar projeto Supabase (região São Paulo, `sa-east-1`). Anotar URL do projeto e chave `anon` (pública). A chave `service_role` **não** entra no repositório.
-3. Em Supabase Auth: habilitar e-mail com OTP; ajustar o template do e-mail para exibir `{{ .Token }}`; desabilitar novos cadastros após criar a conta do usuário.
+3. Em Supabase Auth: desligar "Confirm email"; desabilitar novos cadastros após criar a conta do usuário.
 4. Supabase CLI como devDependency. CLI 3.x: comandos remotos exigem `--remote=fvqufeznvigdwphvblys` (o padrão é banco local).
 
 **Verificação:** `git remote -v` aponta para o GitHub; `supabase projects list` mostra o projeto.
@@ -61,7 +61,7 @@ Tipos: `Entry`, `Habit`, `Goal`, `Book`, `WeekId`.
 ## Fase 4 — Autenticação e dados
 
 1. `data/supabase.ts` cliente com sessão persistida.
-2. Tela de login: e-mail → código de 6 dígitos (`signInWithOtp` + `verifyOtp` tipo `email`).
+2. Tela de login: e-mail e senha (`signInWithPassword` / `signUp`).
 3. Repositórios: `entries`, `habits/goals`, `books`, `seenAchievements`, `tokens`.
 4. Fila offline: grava em IndexedDB com id gerado no cliente (`external_id = "manual|<uuid>"`), reenvia ao voltar online; indicador de status.
 

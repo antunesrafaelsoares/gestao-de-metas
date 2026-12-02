@@ -1,69 +1,58 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../data/supabase'
 
-/** Login por código enviado ao e-mail (link mágico não funciona dentro da PWA no iOS). */
+const MESSAGES: Record<string, string> = {
+  'Invalid login credentials': 'E-mail ou senha incorretos.',
+  'User already registered': 'Já existe conta com este e-mail. Use "Entrar".',
+  'Signups not allowed for this instance': 'Novos cadastros estão desativados.',
+}
+
+/** Login por e-mail e senha (o iPhone pode guardar a senha nas Senhas). */
 export function Login() {
+  const [mode, setMode] = useState<'entrar' | 'criar'>('entrar')
   const [email, setEmail] = useState('')
-  const [code, setCode] = useState('')
-  const [step, setStep] = useState<'email' | 'code'>('email')
+  const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
 
-  async function sendCode(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
     setMsg(null)
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } })
+    const creds = { email: email.trim(), password }
+    const { error } =
+      mode === 'entrar' ? await supabase.auth.signInWithPassword(creds) : await supabase.auth.signUp(creds)
     setBusy(false)
-    if (error) setMsg(error.message)
-    else setStep('code')
-  }
-
-  async function verify(e: FormEvent) {
-    e.preventDefault()
-    setBusy(true)
-    setMsg(null)
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' })
-    setBusy(false)
-    if (error) setMsg('Código inválido ou expirado. Confira o e-mail mais recente.')
+    if (error) setMsg(MESSAGES[error.message] ?? error.message)
   }
 
   return (
     <main className="page narrow">
       <h1 className="title">Metas</h1>
       <p className="muted">Treino, água e leitura.</p>
-      {step === 'email' ? (
-        <form onSubmit={sendCode} className="card stack">
-          <label className="field">
-            <span>E-mail</span>
-            <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <button className="cta" disabled={busy}>
-            {busy ? 'Enviando…' : 'Receber código'}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={verify} className="card stack">
-          <p>Enviamos um código para <strong>{email}</strong>.</p>
-          <label className="field">
-            <span>Código</span>
-            <input
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]{6,10}"
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-            />
-          </label>
-          <button className="cta" disabled={busy}>
-            {busy ? 'Entrando…' : 'Entrar'}
-          </button>
-          <button type="button" className="link" onClick={() => setStep('email')}>
-            Usar outro e-mail
-          </button>
-        </form>
-      )}
+      <form onSubmit={submit} className="card stack">
+        <label className="field">
+          <span>E-mail</span>
+          <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        </label>
+        <label className="field">
+          <span>Senha</span>
+          <input
+            type="password"
+            autoComplete={mode === 'entrar' ? 'current-password' : 'new-password'}
+            minLength={8}
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </label>
+        <button className="cta" disabled={busy}>
+          {busy ? 'Aguarde…' : mode === 'entrar' ? 'Entrar' : 'Criar conta'}
+        </button>
+        <button type="button" className="link" onClick={() => setMode(mode === 'entrar' ? 'criar' : 'entrar')}>
+          {mode === 'entrar' ? 'Primeiro acesso? Criar conta' : 'Já tenho conta'}
+        </button>
+      </form>
       {msg && <p className="error">{msg}</p>}
     </main>
   )
